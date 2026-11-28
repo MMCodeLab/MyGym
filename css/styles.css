@@ -1989,16 +1989,11 @@ a { color: inherit; text-decoration: none; }
 .card:hover { transform: none; box-shadow: var(--glass-shadow); }
 
 /* Barra in basso a tutta larghezza, solo icone */
-.bottom-nav {
-  bottom: 0; width: 100%; max-width: 560px; border-radius: 0;
-  border-width: 1px 0 0;
-  padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0));
-}
-.nav-pill { top: 4px; border-radius: 16px; }
+
 .nav-item { min-width: 0; padding: 12px 0; }
 .nav-icon { width: 26px; height: 26px; }
-.fab { bottom: calc(72px + env(safe-area-inset-bottom, 0)); }
-.pick-day-start { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+.view { padding: var(--space-2) var(--space-3) calc(92px + env(safe-area-inset-bottom, 0)); }
+.bottom-nav { width: auto; max-width: calc(100% - 32px); }
 
 /* Profilo */
 .profile-card { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: var(--radius-md); margin-bottom: var(--space-4); }
