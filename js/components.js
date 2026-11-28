@@ -47,6 +47,8 @@ const ICONS = {
     + '<circle cx="50" cy="50" r="13" fill="url(#aiOrbCore)" filter="url(#aiOrbGlow)"/>'
     + '<circle cx="50" cy="50" r="3.6" fill="#ffffff"/>'
     + '</svg>',
+      ai: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19 7 5l4.5 14M4.2 14h5.6"/><path d="M16 5v14M13.5 5h5M13.5 19h5"/></svg>',
+  panino: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 6 0 0 1 16 0z"/><path d="M3 14h18"/><path d="M4 17h16v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>',
   cibo: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v5a2.6 2.6 0 0 0 5.2 0V3"/><path d="M9.6 3v4.6"/><path d="M9.6 10.6V21"/><path d="M16.4 3c2 1.4 2.8 3.6 2.8 5.8V13h-2.8z"/><path d="M17.8 13v8"/></svg>',
   fotocamera: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2.2l1.3-2h6l1.3 2H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.6"/></svg>',
   stopwatch: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/></svg>',

@@ -240,6 +240,11 @@ const store = {
     save();
   },
 
+    // ---- Foto profilo (già ridotta a 256px, pochi KB) ----
+  setAvatar(dataUrl) {
+    state.avatar = dataUrl;
+    save();
+  },
   // ---- Obiettivi giornalieri (diario del Cibo) ----
   // Si passa un oggetto parziale: cambiare le calorie non deve costringere a
   // riscrivere anche le proteine.

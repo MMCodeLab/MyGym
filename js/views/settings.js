@@ -118,6 +118,7 @@ function download(filename, text) {
 function render(container) {
   const { theme, restTimerSeconds, sex, goals } = store.get();
   const activeIndex = theme === 'dark' ? 0 : 1;
+  const avatar = store.get().avatar;
 
   // 1,8 g di proteine per kg e' la quantita' su cui si trova d'accordo quasi
   // tutta la letteratura per chi fa pesi: e' un punto di partenza, non un
@@ -127,8 +128,17 @@ function render(container) {
   const proteineSuggerite = peso ? Math.round(peso.value * 1.8) : null;
 
   container.innerHTML = `
-    <h1 class="section-title">Impostazioni</h1>
-    <p class="section-subtitle">Personalizza l'app.</p>
+        <div class="profile-card glass">
+      <button type="button" class="profile-avatar" id="avatar-btn" aria-label="Cambia foto profilo">
+        ${avatar ? `<img src="${avatar}" alt="" />` : `<span id="avatar-letter">?</span>`}
+        <i class="profile-avatar-edit">${icon('fotocamera')}</i>
+      </button>
+      <div class="profile-info">
+        <div class="profile-name" id="profile-name">Account</div>
+        <div class="profile-email" id="profile-email"></div>
+      </div>
+      <input type="file" id="avatar-input" accept="image/*" hidden />
+    </div>
 
     <div class="settings-section">
       <h3>Aspetto</h3>
@@ -390,6 +400,41 @@ function render(container) {
       location.reload();
     });
   }
+
+    // ---- Profilo in cima ----
+  const nameEl = container.querySelector('#profile-name');
+  const emailEl = container.querySelector('#profile-email');
+  const avatarInput = container.querySelector('#avatar-input');
+
+  if (cloud) {
+    cloud.getSession().then((s) => {
+      if (!s) { nameEl.textContent = 'Non hai effettuato l\'accesso'; return; }
+      const n = (s.user.user_metadata || {}).nickname || 'Account';
+      nameEl.textContent = n;
+      emailEl.textContent = s.user.email;
+      const l = container.querySelector('#avatar-letter');
+      if (l) l.textContent = n.charAt(0).toUpperCase();
+    }).catch(() => {});
+  }
+
+  container.querySelector('#avatar-btn').addEventListener('click', () => avatarInput.click());
+  avatarInput.addEventListener('change', () => {
+    const file = avatarInput.files && avatarInput.files[0];
+    if (!file) return;
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const S = 256;
+      const c = document.createElement('canvas');
+      c.width = c.height = S;
+      const m = Math.min(img.width, img.height);
+      c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, S, S);
+      URL.revokeObjectURL(url);
+      store.setAvatar(c.toDataURL('image/jpeg', 0.8));
+      render(container);
+    };
+    img.src = url;
+  });
 
 }
 

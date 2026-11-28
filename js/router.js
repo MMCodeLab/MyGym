@@ -141,7 +141,7 @@ function route() {
   } else if (parts[0] === 'cibo') {
     // Fotografare un piatto e' un mestiere del Virtual PT: la voce evidenziata
     // resta quella, e l'indietro ci riporta.
-    routeKey = 'pt';
+    routeKey = 'cibo';
     renderFn = views.food.render;
   } else if (parts[0] === 'misure') {
     // Come lo storico: le misure sono un dettaglio di "Progressi", quindi la
